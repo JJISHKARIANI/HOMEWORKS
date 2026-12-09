@@ -1,4 +1,4 @@
-from book import Book 
+from book import Book , Reader
 from add import session
 
 all_books = session.query(Book).all()
@@ -30,6 +30,7 @@ if book_to_delete:
     print(f'book id={book_to_delete.id} deleted')
 else:
     print(" book not found")
+
 
 
 session.commit()
