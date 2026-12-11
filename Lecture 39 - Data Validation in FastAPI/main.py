@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException, Request
 from typing import Any
-from schemas import UserCreateRequest, UserRole, UserPermissionRequest, UserCreateResponse
+from schema import UserCreateRequest, UserRole, UserPermissionRequest, UserCreateResponse
 
 
 app = FastAPI(
