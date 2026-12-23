@@ -2,6 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select 
 from models.movie import Movie
 
+
 class MovieRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
@@ -18,6 +19,7 @@ class MovieRepository:
 
         user = result.first() 
         return user
+
 
     async def create_movie(self, title: str, director: str, release_year: int, duration_minutes: int, is_deleted: bool):
         new_movie = Movie(title=title, director=director, release_year=release_year, duration_minutes=duration_minutes, is_deleted=is_deleted)

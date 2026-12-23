@@ -14,5 +14,3 @@ class Movie(Base):
 
 
 
-
-
