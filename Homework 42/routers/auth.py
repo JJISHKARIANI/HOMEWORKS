@@ -15,7 +15,7 @@ async def create_user(data: UserCreateSchema, db: AsyncSession = Depends(get_db)
 
     return user
 
-@router.get(' ', response_model=list[UserResponseSchema])
+@router.get('', response_model=list[UserResponseSchema])
 async def get_all_users(db: AsyncSession = Depends(get_db)):
     auth_serv = AuthService(db)
 
@@ -24,7 +24,7 @@ async def get_all_users(db: AsyncSession = Depends(get_db)):
     return user
 
 
-@router.get('by_email/{user_email}', response_model=UserResponseSchema)
+@router.get('/by_email/{user_email}', response_model=UserResponseSchema)
 async def get_user_by_email(user_email: str, db: AsyncSession = Depends(get_db)):
     auth_serv =  AuthService(db)
 

@@ -13,6 +13,9 @@ class AuthService:
 
     async def get_all_users(self):
         user = await self.repository.get_all_users()
+
+        if not user:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='there is no users')
         
         return user
 
@@ -52,14 +55,8 @@ class AuthService:
         if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='user not found')
 
-        return await self.repository.delete_user(user)
-
+        return await self.repository.delete_user(user_id)       
     
-
-
-
-
-
 
 
     async def create_user(self, user: UserCreateSchema):

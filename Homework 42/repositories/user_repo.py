@@ -12,16 +12,17 @@ class UserRepository:
 
 
     async def get_all_users(self):
-        result = await self.db.scalars(select(User))
-        user = result.all()
-        return user
+        stmt = select(User).where(User.is_active.is_(True))
+        result = await self.db.scalars(stmt)
+                
+        return result.all() 
 
     async def get_user_by_id(self, user_id: int):
-        result =  await self.db.scalars(select(User)).where(User.id == user_id)
-        user =  result.first()
-        return user
+        stmt =  select(User).where(User.id == user_id, User.is_active.is_(True))
+        result =  await self.db.scalars(stmt)
+        return result.first()
 
-    async def update_users(self, user_id: int, update_data: dict ):
+    async def update_users(self, user_id: int, update_data: dict):
         user = await self.get_user_by_id(user_id)
 
         for field, value in update_data.items():
@@ -33,7 +34,7 @@ class UserRepository:
           
 
     async def get_user_by_email(self, email):
-        result = await self.db.scalars(select(User).where(User.email == email))
+        result = await self.db.scalars(select(User).where(User.email == email, User.is_active.is_(True)))
         user = result.first()
        
         return user
@@ -48,9 +49,8 @@ class UserRepository:
 
     async def delete_user(self, user_id: int):
         user = await self.get_user_by_id(user_id)
-        if user is None:
-            return False
-
-        self.db.delete(user)
+    
+        await self.db.delete(user)
         await self.db.commit()
         return user
+    
